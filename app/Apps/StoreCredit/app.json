@@ -1,0 +1,19 @@
+{
+  "id": "store-credit",
+  "name": "Store credit",
+  "version": "1.0.0",
+  "description": "Give a customer credit to spend in your store: a gift, a goodwill refund or a return you settle as credit. They see their balance in their account and use it at checkout.",
+  "category": "Orders",
+  "default": "off",
+  "entry": "App\\Apps\\StoreCredit\\StoreCreditApp",
+  "events": ["OrderCancelled"],
+  "permissions": [
+    "Keep each logged-in shopper's credit balance",
+    "Create single-use discount codes when a shopper spends credit",
+    "Add a store credit page to the shopper's account"
+  ],
+  "settings": [
+    { "key": "use_at_cart", "label": "Show \"use my credit\" in the cart", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Marketing", "title": "Store credit", "href": "/store-credit" }] }
+}

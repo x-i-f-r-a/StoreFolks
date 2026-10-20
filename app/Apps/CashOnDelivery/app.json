@@ -1,0 +1,16 @@
+{
+  "id": "cash-on-delivery",
+  "name": "Cash on delivery",
+  "version": "1.0.0",
+  "description": "Let customers pay when the order arrives, with the rules that keep it safe: a fee, order limits, areas, blocked numbers, limits on repeat orders, and products that cannot go cash.",
+  "category": "Payments",
+  "default": "on",
+  "entry": "App\\Apps\\CashOnDelivery\\CashOnDeliveryApp",
+  "events": [],
+  "permissions": [
+    "Offer cash on delivery at checkout and add its fee to the order",
+    "Check each order against your rules, including the customer's PIN code and phone number, before it is placed"
+  ],
+  "settings": [],
+  "admin": { "nav": [{ "group": "Settings", "title": "Cash on delivery", "href": "/cod" }] }
+}

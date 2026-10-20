@@ -1,0 +1,5 @@
+.fc-hero { position: relative; display: flex; align-items: center; min-height: 28rem; padding: 5rem 0; color: #fff; overflow: hidden; background: #2b3a24; }
+.fc-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+.fc-hero .container { position: relative; z-index: 1; }
+.fc-hero h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; color: #fff; }
+.fc-hero .lead { font-size: 1.25rem; margin-bottom: 1.75rem; }

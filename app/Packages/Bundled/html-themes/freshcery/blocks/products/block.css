@@ -1,0 +1,4 @@
+.fc-products { padding: 3rem 0; }
+.fc-products .title { text-align: center; margin-bottom: 2rem; }
+.fc-products .card-img-top { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.fc-products .card-title a { color: inherit; text-decoration: none; }

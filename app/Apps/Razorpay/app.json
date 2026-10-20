@@ -1,0 +1,19 @@
+{
+  "id": "razorpay",
+  "name": "Razorpay",
+  "version": "1.0.0",
+  "description": "Take UPI, cards, netbanking and wallets at checkout with your own Razorpay account. Money goes straight to you, with no commission from us.",
+  "category": "Payments",
+  "default": "off",
+  "entry": "App\\Apps\\Razorpay\\RazorpayApp",
+  "events": [],
+  "permissions": [
+    "Create payments and refunds in your Razorpay account, using the keys you give us",
+    "Mark orders as paid when Razorpay confirms the payment"
+  ],
+  "settings": [
+    { "key": "key_id", "label": "Key ID", "type": "text", "hint": "From Razorpay Dashboard, Account and Settings, API Keys. Starts with rzp_live_ or rzp_test_." },
+    { "key": "key_secret", "label": "Key secret", "type": "password", "hint": "Shown once by Razorpay when you create the key. Stored encrypted." },
+    { "key": "webhook_secret", "label": "Webhook secret", "type": "password", "hint": "In Razorpay, add a webhook for the event payment_link.paid with the address {webhook_url} and paste the secret you choose here. It catches payments when the customer closes the page early." }
+  ]
+}

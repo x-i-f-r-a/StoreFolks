@@ -1,0 +1,43 @@
+{
+  "id": "storefolks/customer-quote",
+  "kind": "block",
+  "name": "Customer quote",
+  "version": "1.0.0",
+  "category": "social-proof",
+  "description": "One quote from a real customer, set large. Add only words someone actually said.",
+  "fields": {
+    "quote": { "type": "textarea", "label": "What they said" },
+    "author": { "type": "text", "label": "Name" },
+    "role": { "type": "text", "label": "Where they are from (optional)" }
+  },
+  "defaults": {
+    "quote": "",
+    "author": ""
+  },
+  "variants": {
+    "card": {
+      "label": "Card",
+      "tree": { "t": "card", "tone": "subtle", "padded": true, "children": [
+        { "t": "icon", "name": "sparkles", "size": "md" },
+        { "t": "text", "text": "{{quote}}", "size": "lg" },
+        { "t": "text", "text": "{{author}}", "size": "sm", "show": "author" },
+        { "t": "text", "text": "{{role}}", "size": "sm", "muted": true, "show": "role" }
+      ] }
+    },
+    "centered": {
+      "label": "Centred and large",
+      "tree": { "t": "stack", "gap": "md", "align": "center", "children": [
+        { "t": "heading", "text": "{{quote}}", "level": 2, "size": "lg", "align": "center" },
+        { "t": "text", "text": "{{author}}", "size": "md", "align": "center", "show": "author" },
+        { "t": "text", "text": "{{role}}", "size": "sm", "muted": true, "align": "center", "show": "role" }
+      ] }
+    },
+    "highlight": {
+      "label": "On the brand colour",
+      "tree": { "t": "card", "tone": "brand", "padded": true, "children": [
+        { "t": "heading", "text": "{{quote}}", "level": 2, "size": "md" },
+        { "t": "text", "text": "{{author}}", "size": "sm", "show": "author" }
+      ] }
+    }
+  }
+}

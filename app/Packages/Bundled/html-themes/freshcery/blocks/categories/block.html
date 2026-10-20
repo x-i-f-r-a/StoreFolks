@@ -1,0 +1,11 @@
+<section class="fc-categories gray-bg">
+  <h2 class="title" data-sf-if="heading">{{heading}}</h2>
+  <div class="fc-categories__grid">
+    <div class="card rounded-0 border-0 text-center fc-tile" data-sf-each="categories">
+      <img src="assets/img/vegetables.jpg" data-sf-src="item.image" alt="">
+      <div class="card-img-overlay d-flex align-items-center justify-content-center">
+        <a href="#" data-sf-href="item.href" class="btn btn-primary btn-lg">{{item.title}}</a>
+      </div>
+    </div>
+  </div>
+</section>

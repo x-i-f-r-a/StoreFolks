@@ -1,0 +1,85 @@
+{
+  "id": "storefolks/simple-steps",
+  "kind": "block",
+  "name": "Simple steps",
+  "version": "1.0.0",
+  "category": "content",
+  "description": "Two to six short points with an icon each, such as how ordering works or what you promise.",
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "items": {
+      "type": "list",
+      "label": "Points",
+      "max": 6,
+      "fields": {
+        "icon": { "type": "select", "label": "Icon", "options": [
+          { "value": "truck", "label": "Delivery" },
+          { "value": "shield", "label": "Safe" },
+          { "value": "heart", "label": "Care" },
+          { "value": "gift", "label": "Gift" },
+          { "value": "clock", "label": "Time" },
+          { "value": "check", "label": "Tick" },
+          { "value": "leaf", "label": "Natural" },
+          { "value": "sparkles", "label": "Sparkle" }
+        ] },
+        "title": { "type": "text", "label": "Title" },
+        "text": { "type": "textarea", "label": "Text" }
+      }
+    }
+  },
+  "defaults": {
+    "heading": "How it works",
+    "items": [
+      { "icon": "gift", "title": "Pick what you love", "text": "Browse and add to your bag." },
+      { "icon": "shield", "title": "Pay your way", "text": "UPI, cards or cash on delivery." },
+      { "icon": "truck", "title": "We bring it to you", "text": "Delivered across India." }
+    ]
+  },
+  "variants": {
+    "cards": {
+      "label": "Cards in a row",
+      "tree": { "t": "stack", "gap": "lg", "children": [
+        { "t": "heading", "text": "{{heading}}", "level": 2, "size": "lg", "show": "heading" },
+        { "t": "grid", "cols": 3, "gap": "md", "children": [
+          { "t": "repeat", "of": "items", "children": [
+            { "t": "card", "tone": "subtle", "padded": true, "children": [
+              { "t": "icon", "name": "@icon", "size": "lg" },
+              { "t": "heading", "text": "{{item.title}}", "level": 3, "size": "sm" },
+              { "t": "text", "text": "{{item.text}}", "size": "sm", "muted": true }
+            ] }
+          ] }
+        ] }
+      ] }
+    },
+    "plain": {
+      "label": "Plain columns",
+      "tree": { "t": "stack", "gap": "lg", "align": "center", "children": [
+        { "t": "heading", "text": "{{heading}}", "level": 2, "size": "lg", "align": "center", "show": "heading" },
+        { "t": "grid", "cols": 3, "gap": "lg", "children": [
+          { "t": "repeat", "of": "items", "children": [
+            { "t": "stack", "gap": "sm", "align": "center", "children": [
+              { "t": "icon", "name": "@icon", "size": "lg" },
+              { "t": "heading", "text": "{{item.title}}", "level": 3, "size": "sm", "align": "center" },
+              { "t": "text", "text": "{{item.text}}", "size": "sm", "muted": true, "align": "center" }
+            ] }
+          ] }
+        ] }
+      ] }
+    },
+    "list": {
+      "label": "List",
+      "tree": { "t": "stack", "gap": "md", "children": [
+        { "t": "heading", "text": "{{heading}}", "level": 2, "size": "lg", "show": "heading" },
+        { "t": "repeat", "of": "items", "children": [
+          { "t": "row", "gap": "md", "align": "start", "children": [
+            { "t": "icon", "name": "@icon", "size": "md" },
+            { "t": "stack", "gap": "none", "children": [
+              { "t": "heading", "text": "{{item.title}}", "level": 3, "size": "sm" },
+              { "t": "text", "text": "{{item.text}}", "size": "sm", "muted": true }
+            ] }
+          ] }
+        ] }
+      ] }
+    }
+  }
+}

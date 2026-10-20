@@ -1,0 +1,21 @@
+{
+  "id": "shopify-import",
+  "name": "Import from Shopify",
+  "version": "1.0.0",
+  "description": "Move your Shopify store here: products with variants, pictures and collections, customers, and past orders. Run it again any time; it only adds what is missing.",
+  "category": "Tools",
+  "default": "off",
+  "entry": "App\\Apps\\ShopifyImport\\ShopifyImportApp",
+  "events": [],
+  "permissions": [
+    "Read your Shopify products, collections, customers and orders, using the access you give us. We never change anything in Shopify",
+    "Add them to this store. Past orders are history only: no emails go out and no stock changes"
+  ],
+  "settings": [
+    { "key": "store_domain", "label": "Shopify store address", "type": "text", "hint": "Like yourstore.myshopify.com. It is in your Shopify admin address bar." },
+    { "key": "access_token", "label": "Admin API access token", "type": "password", "hint": "Starts with shpat_. From a custom app in Shopify (Settings, Apps and sales channels, Develop apps) with read access to products, customers and orders. Stored encrypted." },
+    { "key": "client_id", "label": "Or: Dev Dashboard client ID", "type": "text", "hint": "Shopify now makes new apps in the Dev Dashboard. If you made yours there, fill in its client ID and secret instead of a token." },
+    { "key": "client_secret", "label": "Or: Dev Dashboard client secret", "type": "password", "hint": "Stored encrypted." }
+  ],
+  "admin": { "nav": [{ "group": "Settings", "title": "Import from Shopify", "href": "/shopify-import" }] }
+}

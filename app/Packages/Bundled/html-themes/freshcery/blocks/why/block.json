@@ -1,0 +1,29 @@
+{
+  "name": "Freshcery why us",
+  "description": "A heading and a list of reasons, each with a title and a few lines.",
+  "category": "trust",
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "points": {
+      "type": "list",
+      "label": "Reasons",
+      "max": 6,
+      "fields": {
+        "title": { "type": "text", "label": "Title" },
+        "text": { "type": "textarea", "label": "Text" }
+      }
+    },
+    "cta_label": { "type": "text", "label": "Button text" },
+    "cta_link": { "type": "link", "label": "Button goes to" }
+  },
+  "defaults": {
+    "heading": "Why shop with us",
+    "points": [
+      { "title": "Straight from the farm", "text": "We bring produce from local farms to your table within a day, so it is as fresh as it gets." },
+      { "title": "Know your farmers", "text": "Every item shows who grew it. You are welcome to visit and see the care that goes into your food." },
+      { "title": "Fair to farmers", "text": "By shortening the supply chain, farmers keep more of what they earn." }
+    ],
+    "cta_label": "Shop now"
+  },
+  "variants": { "default": { "label": "Cards on a soft background" } }
+}

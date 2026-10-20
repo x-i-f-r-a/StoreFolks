@@ -1,0 +1,66 @@
+{
+  "id": "restaurant",
+  "name": "Restaurant and POS",
+  "version": "1.3.0",
+  "description": "For restaurants and cafes. Take delivery, takeaway and dine-in orders (QR per table), run a kitchen board, ring up counter sales, and let customers watch their order.",
+  "category": "Restaurant",
+  "default": "off",
+  "entry": "App\\Apps\\Restaurant\\RestaurantApp",
+  "events": [],
+  "permissions": [
+    "Change your store's name, phone, logo, colour and home page when you press Launch",
+    "Remember whether a shopper wants delivery, takeaway or dine-in, and skip the address for takeaway and dine-in",
+    "Create orders from the counter, mark them paid, and complete them when the kitchen finishes",
+    "Switch menu items off (sold out) and back on",
+    "Show customers where their order is, on the menu and their order page",
+    "Email customers when their order is out for delivery or ready to collect",
+    "Read your menu items (products) and categories"
+  ],
+  "settings": [
+    {
+      "key": "accept_delivery",
+      "label": "Take delivery orders",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "accept_takeaway",
+      "label": "Take takeaway orders (customer collects)",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "accept_dine_in",
+      "label": "Take dine-in orders (customer eats at a table)",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "kitchen_emails",
+      "label": "Email customers when their order is out for delivery or ready to collect",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "kitchen_sound",
+      "label": "Beep on the kitchen board when a new order arrives",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "eta",
+      "label": "Usual wait, shown on the menu (for example 30 to 40 min)",
+      "type": "text",
+      "default": ""
+    }
+  ],
+  "admin": {
+    "nav": [
+      {
+        "group": "Restaurant",
+        "title": "Launch online",
+        "href": "/restaurant"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+# Production Caddy config for the Hetzner server (copy to /etc/caddy/Caddyfile).
+#
+# Caddy replaces Nginx as the front door: it terminates HTTPS and proxies to
+# Laravel Octane (RoadRunner) on 127.0.0.1:8000.
+#
+# Needs a Caddy build with your DNS provider module for the wildcard certificate:
+#   xcaddy build --with github.com/caddy-dns/cloudflare
+# Environment on the server:
+#   CADDY_ASK_TOKEN   same value as CADDY_ASK_TOKEN in the Laravel .env
+#   CF_API_TOKEN      DNS edit token for the store domain (wildcard certificate only)
+
+{
+	email you@example.com
+
+	# Custom domains: issue a certificate on first visit, but only after Laravel
+	# confirms the domain was connected and verified by a merchant.
+	on_demand_tls {
+		ask http://127.0.0.1:8000/internal/caddy/ask?token={$CADDY_ASK_TOKEN}
+	}
+}
+
+# Admin app
+app.example.com {
+	reverse_proxy 127.0.0.1:8000
+}
+
+# Free store addresses: one wildcard certificate (Let's Encrypt allows only 50
+# new certificates per week per domain, so do not issue one per store).
+*.example.com {
+	tls {
+		dns cloudflare {$CF_API_TOKEN}
+	}
+	reverse_proxy 127.0.0.1:8000
+}
+
+# Merchant custom domains: any other host that passes the ask check above.
+https:// {
+	tls {
+		on_demand
+	}
+	reverse_proxy 127.0.0.1:8000
+}
+
+# Laravel .env on the server:
+#   APP_URL=https://app.example.com
+#   STORE_DOMAIN=example.com
+#   STORE_SERVER_IP=<Hetzner floating IP>
+#   STORE_CNAME_TARGET=stores.example.com   (a CNAME or A record you create, pointing at the floating IP)
+#   CADDY_ASK_TOKEN=<long random string>

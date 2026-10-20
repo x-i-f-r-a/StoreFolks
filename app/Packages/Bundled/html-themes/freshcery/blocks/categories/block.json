@@ -1,0 +1,12 @@
+{
+  "name": "Freshcery categories",
+  "description": "Big photo tiles for your categories, each with a button.",
+  "category": "products",
+  "data": ["categories"],
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "limit": { "type": "number", "label": "How many", "min": 1, "max": 12 }
+  },
+  "defaults": { "heading": "Categories", "limit": 6 },
+  "variants": { "default": { "label": "Photo tiles" } }
+}

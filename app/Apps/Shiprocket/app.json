@@ -1,0 +1,25 @@
+{
+  "id": "shiprocket",
+  "name": "Shiprocket",
+  "version": "1.0.0",
+  "description": "Ship orders with your own Shiprocket account. One click on the order books the courier, creates the label, asks for pickup and puts the tracking number on the order. Tracking updates itself until the parcel is delivered.",
+  "category": "Shipping",
+  "default": "off",
+  "entry": "App\\Apps\\Shiprocket\\ShiprocketApp",
+  "events": [],
+  "permissions": [
+    "Create orders and shipments in your Shiprocket account, using the login you give us",
+    "Read tracking for the shipments we booked",
+    "Add the tracking number to the order and tell the customer"
+  ],
+  "settings": [
+    { "key": "email", "label": "API user email", "type": "text", "hint": "In Shiprocket, go to Settings, API, Add a new API user. Use that email, not your normal login." },
+    { "key": "password", "label": "API user password", "type": "password", "hint": "Stored encrypted." },
+    { "key": "pickup_location", "label": "Pickup location name", "type": "text", "hint": "The name of your pickup address in Shiprocket (Settings, Pickup Addresses), spelled exactly." },
+    { "key": "courier_id", "label": "Courier id (optional)", "type": "text", "hint": "Leave empty to let Shiprocket pick a courier by your account rules. Fill in a courier id only to always use one." },
+    { "key": "default_weight_grams", "label": "Weight when a product has none (grams)", "type": "text", "default": "500" },
+    { "key": "length_cm", "label": "Parcel length (cm)", "type": "text", "default": "20" },
+    { "key": "breadth_cm", "label": "Parcel width (cm)", "type": "text", "default": "15" },
+    { "key": "height_cm", "label": "Parcel height (cm)", "type": "text", "default": "10" }
+  ]
+}

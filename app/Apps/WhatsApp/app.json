@@ -1,0 +1,30 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp chat",
+  "version": "1.0.0",
+  "description": "A floating WhatsApp button on every page of your store. Shoppers tap it and start a chat with you, with the product they were looking at already in the message.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\WhatsApp\\WhatsAppApp",
+  "events": [],
+  "permissions": [
+    "Show a WhatsApp chat button on every page of your store",
+    "Open a chat with the number you enter, from the shopper's own phone or WhatsApp Web (nothing is sent through us)"
+  ],
+  "settings": [
+    { "key": "phone", "label": "Your WhatsApp number", "type": "text", "default": "", "hint": "10 digits, or with the country code. The button stays hidden until you add it." },
+    { "key": "message", "label": "First message", "type": "text", "default": "Hi, I have a question about your store." },
+    { "key": "product_message", "label": "On a product page, mention the product", "type": "toggle", "default": true },
+    {
+      "key": "position",
+      "label": "Where the button sits",
+      "type": "select",
+      "default": "right",
+      "options": [
+        { "value": "right", "label": "Bottom right" },
+        { "value": "left", "label": "Bottom left" }
+      ]
+    }
+  ],
+  "admin": { "nav": [] }
+}

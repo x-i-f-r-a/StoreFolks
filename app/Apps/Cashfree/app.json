@@ -1,0 +1,26 @@
+{
+  "id": "cashfree",
+  "name": "Cashfree Payments",
+  "version": "1.0.0",
+  "description": "Take UPI, cards, netbanking and wallets at checkout with your own Cashfree account. Money goes straight to you, with no commission from us.",
+  "category": "Payments",
+  "default": "off",
+  "entry": "App\\Apps\\Cashfree\\CashfreeApp",
+  "events": [],
+  "permissions": [
+    "Create payments and refunds in your Cashfree account, using the keys you give us",
+    "Mark orders as paid when Cashfree confirms the payment"
+  ],
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Mode",
+      "type": "select",
+      "default": "test",
+      "hint": "Use Test until Cashfree has approved your account, then switch to Live.",
+      "options": [{ "value": "test", "label": "Test (no real money)" }, { "value": "live", "label": "Live" }]
+    },
+    { "key": "client_id", "label": "App ID", "type": "text", "hint": "From the Cashfree dashboard, Developers, API Keys." },
+    { "key": "client_secret", "label": "Secret key", "type": "password", "hint": "Stored encrypted. Cashfree also uses it to sign payment notifications, so no separate webhook secret is needed." }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Freshcery hero",
+  "description": "A full-width photo with a big headline and a button.",
+  "category": "hero",
+  "flush": true,
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "text": { "type": "text", "label": "Text under the heading" },
+    "cta_label": { "type": "text", "label": "Button text" },
+    "cta_link": { "type": "link", "label": "Button goes to" },
+    "image": { "type": "image", "label": "Background photo" }
+  },
+  "defaults": {
+    "heading": "Save time and leave the groceries to us.",
+    "text": "Always fresh, every day.",
+    "cta_label": "Shop now"
+  },
+  "variants": { "default": { "label": "Photo with headline" } }
+}

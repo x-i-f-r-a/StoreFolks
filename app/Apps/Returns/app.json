@@ -1,0 +1,21 @@
+{
+  "id": "returns",
+  "name": "Returns and replacements",
+  "version": "1.0.0",
+  "description": "Let customers ask for a refund or a replacement from their order page. You approve or decline, mark items received, then refund the money or record the replacement. Every step emails the customer.",
+  "category": "Orders",
+  "default": "on",
+  "entry": "App\\Apps\\Returns\\ReturnsApp",
+  "events": [],
+  "permissions": [
+    "Add a return link to your customers' order pages",
+    "Email customers about each step of their request, in your store's name",
+    "Refund orders when you complete a return, through the payment the customer used"
+  ],
+  "settings": [
+    { "key": "window_days", "label": "Days after delivery a customer can ask (0 turns returns off)", "type": "text", "default": "7" },
+    { "key": "allow_refund", "label": "Allow refund requests", "type": "toggle", "default": true },
+    { "key": "allow_replacement", "label": "Allow replacement requests", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Orders", "title": "Returns", "href": "/returns" }] }
+}

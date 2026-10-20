@@ -1,0 +1,40 @@
+{
+  "id": "reviews",
+  "name": "Product reviews",
+  "version": "1.0.0",
+  "description": "Let customers rate and review what they bought. Photos, verified-buyer labels, your replies, and star ratings in Google results. You approve reviews before they show, unless you choose otherwise.",
+  "category": "Marketing",
+  "default": "on",
+  "entry": "App\\Apps\\Reviews\\ReviewsApp",
+  "events": ["OrderFulfilled"],
+  "blocks": {
+    "review_stars": ["inline", "badge", "detailed"],
+    "review_list": ["list", "grid", "summary_first"],
+    "review_form": ["card", "inline", "minimal"],
+    "review_carousel": ["cards", "quotes", "strip"]
+  },
+  "permissions": [
+    "Read your products and the orders that have shipped",
+    "Email customers a link to review what they bought, in your store's name",
+    "Store reviews, photos and your replies",
+    "Add star ratings and reviews to your product pages and to Google"
+  ],
+  "settings": [
+    {
+      "key": "moderation",
+      "label": "When a review comes in",
+      "type": "select",
+      "default": "hold_all",
+      "hint": "Holding every review lets you read it before anyone else does.",
+      "options": [
+        { "value": "hold_all", "label": "Hold every review until I approve it" },
+        { "value": "auto_verified_good", "label": "Publish 4 and 5 star reviews from real buyers, hold the rest" },
+        { "value": "auto_all", "label": "Publish everything straight away" }
+      ]
+    },
+    { "key": "send_requests", "label": "Email customers after delivery asking for a review", "type": "toggle", "default": true },
+    { "key": "request_delay_days", "label": "Days after shipping to ask (0 to 60)", "type": "text", "default": "7" },
+    { "key": "photos", "label": "Let customers add photos", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Catalogue", "title": "Reviews", "href": "/reviews" }] }
+}

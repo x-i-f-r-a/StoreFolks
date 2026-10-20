@@ -1,0 +1,49 @@
+@import 'tailwindcss' source(none);
+@import './storefront-tokens.css';
+@import './scrollbars.css';
+
+@source '../js/storefront';
+@source '../views/storefront.blade.php';
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--sf-surface, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* A theme's stylesheet may show every <dialog> (Bootstrap's reboot does). A closed dialog must stay hidden. */
+dialog:not([open]) {
+    display: none !important;
+}
+
+/* Anything you can click shows the pointer; a disabled one says so. */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='tab'],
+[role='option'],
+[role='switch'],
+[role='radio'],
+[role='checkbox'],
+summary,
+label[for],
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'],
+a[href] {
+    cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'],
+input:disabled {
+    cursor: not-allowed;
+}

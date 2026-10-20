@@ -1,0 +1,17 @@
+{
+  "id": "offers",
+  "name": "Offers box",
+  "version": "1.0.0",
+  "description": "Show bank offers, UPI cashback, no-cost EMI and coupon codes in a Best offers box on every product page. They are for display: to give a real discount, also create a discount code.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\Offers\\OffersApp",
+  "events": [],
+  "permissions": [
+    "Store the offers you write",
+    "Show them in a Best offers box on your product pages",
+    "Offers never change a price or a total; they only inform"
+  ],
+  "settings": [],
+  "admin": { "nav": [{ "group": "Marketing", "title": "Offers", "href": "/offers" }] }
+}

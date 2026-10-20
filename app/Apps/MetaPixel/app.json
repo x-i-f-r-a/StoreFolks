@@ -1,0 +1,62 @@
+{
+  "id": "meta-pixel",
+  "name": "Meta Pixel and Conversions API",
+  "version": "1.0.0",
+  "description": "Track what shoppers do for Facebook and Instagram ads: page views, product views, add to cart, checkout and purchases. Purchases also go from our server, so ad blockers cannot hide your sales.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\MetaPixel\\MetaPixelApp",
+  "events": [
+    "OrderPlaced",
+    "OrderPaid"
+  ],
+  "permissions": [
+    "Load Meta's tracking script on your store pages",
+    "Send what shoppers view, add to their cart and buy to Meta, including their email and phone number as one-way hashes, so Meta can match them to ad clicks",
+    "You are responsible for telling your customers about this tracking in your privacy policy"
+  ],
+  "settings": [
+    {
+      "key": "pixel_id",
+      "label": "Pixel ID",
+      "type": "text",
+      "hint": "From Meta Events Manager, your pixel's Settings. 15 to 16 digits."
+    },
+    {
+      "key": "access_token",
+      "label": "Conversions API access token",
+      "type": "password",
+      "hint": "In Events Manager, Settings, Conversions API, Generate access token. Without it only the browser tracking works. Stored encrypted."
+    },
+    {
+      "key": "test_event_code",
+      "label": "Test event code (optional)",
+      "type": "text",
+      "hint": "From Events Manager, Test events. Use it while you check things; clear it afterwards or Meta will not count real events."
+    },
+    {
+      "key": "track_view_content",
+      "label": "Report product views",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "track_add_to_cart",
+      "label": "Report add to cart",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "track_checkout",
+      "label": "Report checkout started",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "track_purchase",
+      "label": "Report purchases",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

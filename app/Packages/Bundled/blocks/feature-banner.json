@@ -1,0 +1,53 @@
+{
+  "id": "storefolks/feature-banner",
+  "kind": "block",
+  "name": "Feature banner",
+  "version": "1.0.0",
+  "category": "hero",
+  "description": "A headline, a few lines and a button beside a picture. Good for one big idea.",
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "text": { "type": "textarea", "label": "Text" },
+    "image": { "type": "image", "label": "Picture" },
+    "cta_label": { "type": "text", "label": "Button text" },
+    "cta_link": { "type": "link", "label": "Button goes to" }
+  },
+  "defaults": {
+    "heading": "Say it in one line",
+    "text": "Add a few words about what makes this special.",
+    "cta_label": "Shop now"
+  },
+  "variants": {
+    "image_right": {
+      "label": "Picture on the right",
+      "tree": { "t": "grid", "cols": 2, "gap": "lg", "children": [
+        { "t": "stack", "gap": "md", "align": "start", "children": [
+          { "t": "heading", "text": "{{heading}}", "level": 2, "size": "lg" },
+          { "t": "text", "text": "{{text}}", "size": "md", "muted": true },
+          { "t": "button", "label": "{{cta_label}}", "link": "cta_link", "variant": "primary", "show": "cta_label" }
+        ] },
+        { "t": "image", "src": "image", "ratio": "landscape", "rounded": true, "alt": "{{heading}}" }
+      ] }
+    },
+    "image_left": {
+      "label": "Picture on the left",
+      "tree": { "t": "grid", "cols": 2, "gap": "lg", "children": [
+        { "t": "image", "src": "image", "ratio": "landscape", "rounded": true, "alt": "{{heading}}" },
+        { "t": "stack", "gap": "md", "align": "start", "children": [
+          { "t": "heading", "text": "{{heading}}", "level": 2, "size": "lg" },
+          { "t": "text", "text": "{{text}}", "size": "md", "muted": true },
+          { "t": "button", "label": "{{cta_label}}", "link": "cta_link", "variant": "primary", "show": "cta_label" }
+        ] }
+      ] }
+    },
+    "centered": {
+      "label": "Centred with a wide picture",
+      "tree": { "t": "stack", "gap": "lg", "align": "center", "children": [
+        { "t": "image", "src": "image", "ratio": "wide", "rounded": true, "alt": "{{heading}}" },
+        { "t": "heading", "text": "{{heading}}", "level": 2, "size": "xl", "align": "center" },
+        { "t": "text", "text": "{{text}}", "size": "lg", "muted": true, "align": "center" },
+        { "t": "button", "label": "{{cta_label}}", "link": "cta_link", "variant": "primary", "show": "cta_label" }
+      ] }
+    }
+  }
+}

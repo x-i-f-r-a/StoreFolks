@@ -1,0 +1,25 @@
+{
+  "id": "product-qa",
+  "name": "Product questions",
+  "version": "1.0.2",
+  "description": "Shoppers ask questions on a product page and you answer them once, for everyone to see. Only questions you have answered appear, so nothing unanswered or unwanted shows on your store.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\ProductQa\\ProductQaApp",
+  "events": [],
+  "blocks": {
+    "product_qa": ["list", "cards", "accordion"]
+  },
+  "permissions": [
+    "Store the questions shoppers ask and your answers",
+    "Show answered questions on your product pages",
+    "Show the shopper's name (never their email) next to their question",
+    "Email the shopper your answer, in your store's name, if they gave an email",
+    "Email you when a new question comes in"
+  ],
+  "settings": [
+    { "key": "notify_me", "label": "Email me when a new question comes in", "type": "toggle", "default": true },
+    { "key": "email_asker", "label": "Email the shopper when you answer (if they gave an email)", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Catalogue", "title": "Questions", "href": "/questions" }] }
+}

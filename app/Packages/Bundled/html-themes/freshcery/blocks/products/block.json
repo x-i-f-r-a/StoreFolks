@@ -1,0 +1,23 @@
+{
+  "name": "Freshcery products",
+  "description": "Your products as photo cards with price and an add button.",
+  "category": "products",
+  "data": ["products"],
+  "fields": {
+    "heading": { "type": "text", "label": "Heading" },
+    "source": {
+      "type": "select",
+      "label": "Which products",
+      "options": [
+        { "value": "newest", "label": "Newest products" },
+        { "value": "category", "label": "A category" },
+        { "value": "selected", "label": "Hand-picked" }
+      ]
+    },
+    "category_id": { "type": "category", "label": "Category" },
+    "product_ids": { "type": "products", "label": "Products" },
+    "limit": { "type": "number", "label": "How many", "min": 1, "max": 24 }
+  },
+  "defaults": { "heading": "Most wanted", "source": "newest", "limit": 8 },
+  "variants": { "default": { "label": "Four across" } }
+}

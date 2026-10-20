@@ -1,0 +1,31 @@
+{
+  "id": "delhivery",
+  "name": "Delhivery",
+  "version": "1.0.0",
+  "description": "Ship orders with your own Delhivery account. One click on the order creates the shipment, the waybill and the packing slip, and puts the tracking number on the order. Tracking updates itself until the parcel is delivered.",
+  "category": "Shipping",
+  "default": "off",
+  "entry": "App\\Apps\\Delhivery\\DelhiveryApp",
+  "events": [],
+  "permissions": [
+    "Create shipments in your Delhivery account, using the API token you give us",
+    "Read tracking for the shipments we booked",
+    "Add the tracking number to the order and tell the customer"
+  ],
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Mode",
+      "type": "select",
+      "default": "test",
+      "hint": "Use Test while you try it. Switch to Live once Delhivery has approved your account.",
+      "options": [{ "value": "test", "label": "Test (Delhivery staging)" }, { "value": "live", "label": "Live" }]
+    },
+    { "key": "api_token", "label": "API token", "type": "password", "hint": "From your Delhivery One account (Settings, API Setup). Test and Live have different tokens. Stored encrypted." },
+    { "key": "pickup_location", "label": "Pickup location name", "type": "text", "hint": "The name of your registered warehouse in Delhivery, spelled exactly." },
+    { "key": "default_weight_grams", "label": "Weight when a product has none (grams)", "type": "text", "default": "500" },
+    { "key": "length_cm", "label": "Parcel length (cm)", "type": "text", "default": "20" },
+    { "key": "breadth_cm", "label": "Parcel width (cm)", "type": "text", "default": "15" },
+    { "key": "height_cm", "label": "Parcel height (cm)", "type": "text", "default": "10" }
+  ]
+}

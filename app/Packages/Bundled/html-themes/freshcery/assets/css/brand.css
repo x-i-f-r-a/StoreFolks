@@ -1,0 +1,11 @@
+/* Freshcery on StoreFolks: the template's pink accent becomes the store's own brand colour, and its fonts follow the theme tokens. */
+body { font-family: var(--sf-font-body); color: var(--sf-ink); background: var(--sf-surface); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--sf-font-heading); }
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .bg-primary { background: var(--sf-brand) !important; border-color: var(--sf-brand) !important; color: var(--sf-brand-contrast) !important; }
+.btn-primary:hover { filter: brightness(0.92); }
+.text-primary, a.text-primary { color: var(--sf-brand-text) !important; }
+a { color: var(--sf-brand-text); }
+.gray-bg { background: var(--sf-subtle); }
+.badge-primary, .ribbon-primary { background: var(--sf-brand); color: var(--sf-brand-contrast); }
+/* The template styles every <section>; the store's own section wrappers must stay flat. */
+[data-section] { padding: 0; }

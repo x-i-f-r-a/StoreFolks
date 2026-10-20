@@ -1,0 +1,24 @@
+{
+  "id": "rewards",
+  "name": "Reward coins",
+  "version": "1.0.0",
+  "description": "Shoppers earn coins on every paid order and a bonus when they sign up, then spend them as money off at checkout. You set the rates and can add or remove coins by hand.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\Rewards\\RewardsApp",
+  "events": ["OrderPaid", "OrderCancelled", "OrderRefunded", "CustomerRegistered"],
+  "permissions": [
+    "Read paid, cancelled and refunded orders to work out coins",
+    "Keep each logged-in shopper's coin balance",
+    "Create single-use discount codes when a shopper spends coins",
+    "Show a Rewards button on your store and a rewards page"
+  ],
+  "settings": [
+    { "key": "earn_per_100", "label": "Coins earned for every ₹100 spent (0 to 100)", "type": "text", "default": "2" },
+    { "key": "signup_bonus", "label": "Coins given when someone creates an account", "type": "text", "default": "100" },
+    { "key": "coins_per_rupee", "label": "Coins that equal ₹1 off (1 to 100)", "type": "text", "default": "1", "hint": "With 1, 100 coins take ₹100 off." },
+    { "key": "min_redeem", "label": "Fewest coins a shopper can spend at once", "type": "text", "default": "100" },
+    { "key": "pill", "label": "Show a Rewards button on every page", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Marketing", "title": "Reward coins", "href": "/rewards" }] }
+}

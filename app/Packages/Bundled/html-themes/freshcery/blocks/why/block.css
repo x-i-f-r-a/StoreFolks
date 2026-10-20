@@ -1,0 +1,4 @@
+.fc-why { padding: 3rem 0; }
+.fc-why .title { text-align: center; margin-bottom: 2rem; }
+.fc-why .card { height: 100%; padding: 1rem; }
+.fc-why .card-icon-i { font-size: 2rem; color: var(--sf-brand); }

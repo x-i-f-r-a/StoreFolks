@@ -1,0 +1,17 @@
+{
+  "id": "storefolks-pay",
+  "name": "StoreFolks Pay",
+  "version": "2.0.0",
+  "description": "No payment account of your own? Open one with us in minutes. Your business gets its own Cashfree account, takes UPI, cards and netbanking, and Cashfree pays you directly. We take no commission on your sales.",
+  "category": "Payments",
+  "default": "off",
+  "entry": "App\\Apps\\StorefolksPay\\StorefolksPayApp",
+  "events": [],
+  "permissions": [
+    "Open a payment account for your business with our payment partner, Cashfree, using the business and bank details you give",
+    "Create payments and refunds for your orders in that account",
+    "Mark orders as paid when Cashfree confirms the payment"
+  ],
+  "settings": [],
+  "admin": { "nav": [{ "group": "Settings", "title": "StoreFolks Pay", "href": "/pay" }] }
+}

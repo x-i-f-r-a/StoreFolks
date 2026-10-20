@@ -1,0 +1,167 @@
+@import 'tailwindcss' source(none);
+@import './storefront-tokens.css';
+@import './scrollbars.css';
+@import '@puckeditor/core/puck.css';
+
+@source '../js/editor';
+@source '../js/storefront';
+@source '../views/editor.blade.php';
+@source '../js/components/admin/select.tsx';
+
+/*
+ * Editor chrome palette. The dashboard's identity (warm paper, deep ink, one terracotta accent),
+ * kept under its own --ed-* names so it can never collide with the storefront tokens that
+ * Puck copies into the preview frame.
+ */
+:root {
+    --ed-paper: oklch(0.972 0.007 85);
+    --ed-card: oklch(0.995 0.003 85);
+    --ed-subtle: oklch(0.955 0.008 85);
+    --ed-line: oklch(0.905 0.01 80);
+    --ed-line-strong: oklch(0.8 0.012 80);
+    --ed-ink: oklch(0.2 0.02 270);
+    --ed-ink-foreground: oklch(0.97 0.01 85);
+    --ed-muted: oklch(0.48 0.015 270);
+    --ed-brand: oklch(0.55 0.18 38);
+    --ed-brand-hover: oklch(0.48 0.16 37);
+    --ed-brand-soft: oklch(0.955 0.03 55);
+    --ed-success: oklch(0.52 0.12 160);
+    --ed-success-soft: oklch(0.95 0.045 160);
+    --ed-danger: oklch(0.55 0.21 27);
+    --ed-danger-soft: oklch(0.96 0.035 25);
+    --ed-ring: oklch(0.7 0.14 45);
+}
+
+@theme inline {
+    --color-ed-paper: var(--ed-paper);
+    --color-ed-card: var(--ed-card);
+    --color-ed-subtle: var(--ed-subtle);
+    --color-ed-line: var(--ed-line);
+    --color-ed-line-strong: var(--ed-line-strong);
+    --color-ed-ink: var(--ed-ink);
+    --color-ed-ink-foreground: var(--ed-ink-foreground);
+    --color-ed-muted: var(--ed-muted);
+    --color-ed-brand: var(--ed-brand);
+    --color-ed-brand-hover: var(--ed-brand-hover);
+    --color-ed-brand-soft: var(--ed-brand-soft);
+    --color-ed-success: var(--ed-success);
+    --color-ed-success-soft: var(--ed-success-soft);
+    --color-ed-danger: var(--ed-danger);
+    --color-ed-danger-soft: var(--ed-danger-soft);
+    --color-ed-ring: var(--ed-ring);
+    --shadow-ed-pop: 0 1px 2px oklch(0.2 0.02 270 / 0.06), 0 12px 32px -8px oklch(0.2 0.02 270 / 0.22);
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+/*
+ * Puck's own panels (section list, field editor, canvas toolbar) in the same identity.
+ * Its grey scale becomes warm paper tones and its blue scale becomes our terracotta.
+ */
+:root {
+    --puck-font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --puck-color-white: var(--ed-card);
+    --puck-color-grey-01: oklch(0.2 0.02 270);
+    --puck-color-grey-02: oklch(0.28 0.02 270);
+    --puck-color-grey-03: oklch(0.38 0.016 270);
+    --puck-color-grey-04: oklch(0.47 0.015 270);
+    --puck-color-grey-05: oklch(0.55 0.012 270);
+    --puck-color-grey-06: oklch(0.65 0.01 270);
+    --puck-color-grey-07: oklch(0.76 0.01 80);
+    --puck-color-grey-08: oklch(0.84 0.01 80);
+    --puck-color-grey-09: oklch(0.905 0.01 80);
+    --puck-color-grey-10: oklch(0.945 0.008 85);
+    --puck-color-grey-11: oklch(0.965 0.007 85);
+    --puck-color-grey-12: oklch(0.982 0.005 85);
+
+    --puck-color-azure-01: oklch(0.3 0.1 36);
+    --puck-color-azure-02: oklch(0.42 0.14 36);
+    --puck-color-azure-03: oklch(0.48 0.16 37);
+    --puck-color-azure-04: oklch(0.55 0.18 38);
+    --puck-color-azure-05: oklch(0.62 0.17 40);
+    --puck-color-azure-06: oklch(0.72 0.13 42);
+    --puck-color-azure-07: oklch(0.8 0.09 45);
+    --puck-color-azure-08: oklch(0.87 0.06 50);
+    --puck-color-azure-09: oklch(0.92 0.04 52);
+    --puck-color-azure-10: oklch(0.955 0.025 55);
+    --puck-color-azure-11: oklch(0.975 0.015 60);
+    --puck-color-azure-12: oklch(0.985 0.01 70);
+
+    --puck-canvas-color-bg: var(--ed-subtle);
+    --puck-radius-m: 0.5rem;
+    --puck-radius-l: 0.75rem;
+}
+
+/* Visible, consistent keyboard focus on every editor control, including Puck's. */
+:where(button, a, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid var(--ed-ring);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/*
+ * On a short page the footer belongs at the bottom of the preview, as on the live store. The live store does
+ * this with a flexible main area; in the editor the sections sit in Puck's drop zone, so the zone grows to fill
+ * the page and pushes the last item (the footer) down.
+ */
+[data-sf-root] > [data-puck-dropzone] {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+}
+
+[data-sf-root] > [data-puck-dropzone] > [data-puck-component]:last-child {
+    margin-top: auto;
+}
+
+/* Anything you can click shows the pointer; a disabled one says so. */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='tab'],
+[role='option'],
+[role='switch'],
+[role='radio'],
+[role='checkbox'],
+summary,
+label[for],
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'],
+a[href] {
+    cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'],
+input:disabled {
+    cursor: not-allowed;
+}
+
+/* The "Add section" list: compact rows, and no heading left behind when a search hides everything under it. */
+[class*='_DrawerItem-draggable_'] {
+    padding: 0.4rem 0.625rem;
+    font-size: 0.8125rem;
+}
+
+/* A search hides an item by leaving a marker in it. Hide the item's whole slot, then any heading with nothing left under it. */
+[class*='_Drawer-draggable_']:has([data-sf-hidden-item]) {
+    display: none;
+}
+
+[class*='_ComponentList_']:not(:has([data-sf-shown-item])) {
+    display: none;
+}

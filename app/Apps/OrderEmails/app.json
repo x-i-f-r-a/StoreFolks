@@ -1,0 +1,23 @@
+{
+  "id": "order-emails",
+  "name": "Order emails",
+  "version": "1.1.0",
+  "description": "Emails customers about their order (confirmed, shipped, cancelled, refunded), tells you when a new order arrives, and can remind shoppers who left items in their cart. Sent in your store's name.",
+  "category": "Orders",
+  "default": "locked",
+  "entry": "App\\Apps\\OrderEmails\\OrderEmailsApp",
+  "events": ["OrderPlaced", "OrderFulfilled", "OrderCancelled", "OrderRefunded"],
+  "permissions": [
+    "Read orders and the customer's name, email and address",
+    "Send email in your store's name",
+    "Read carts that shoppers left behind, only when you switch the cart reminder on"
+  ],
+  "settings": [
+    {
+      "key": "abandoned_cart_reminder",
+      "label": "Email shoppers who leave items in their cart (one reminder, about 2 hours later, only if they gave their email at checkout)",
+      "type": "toggle",
+      "default": false
+    }
+  ]
+}

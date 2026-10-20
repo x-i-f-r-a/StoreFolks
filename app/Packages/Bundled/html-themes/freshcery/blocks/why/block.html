@@ -1,0 +1,19 @@
+<section class="fc-why">
+  <h2 class="title" data-sf-if="heading">{{heading}}</h2>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4" data-sf-each="points">
+        <div class="card border-0 text-center gray-bg">
+          <div class="card-icon"><div class="card-icon-i text-success"><i class="fas fa-leaf"></i></div></div>
+          <div class="card-body">
+            <h4 class="card-title">{{item.title}}</h4>
+            <p class="card-text">{{item.text}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mt-5 text-center" data-sf-if="cta_label">
+        <a href="#" data-sf-href="cta_link" class="btn btn-primary btn-lg">{{cta_label}}</a>
+      </div>
+    </div>
+  </div>
+</section>

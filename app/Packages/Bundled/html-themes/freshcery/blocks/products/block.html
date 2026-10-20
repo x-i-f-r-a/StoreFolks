@@ -1,0 +1,25 @@
+<section class="fc-products">
+  <div class="container">
+    <h2 class="title" data-sf-if="heading">{{heading}}</h2>
+    <div class="row">
+      <div class="col-6 col-md-4 col-lg-3 mb-4" data-sf-each="products">
+        <div class="card card-product h-100">
+          <div class="card-badge">
+            <div class="card-badge-container left" data-sf-if="badge">
+              <span class="badge badge-primary">{{item.badge}}</span>
+            </div>
+            <a href="#" data-sf-href="item.href"><img class="card-img-top" src="assets/img/package.jpg" data-sf-src="item.image" alt="{{item.alt}}"></a>
+          </div>
+          <div class="card-body">
+            <h4 class="card-title"><a href="#" data-sf-href="item.href">{{item.title}}</a></h4>
+            <div class="card-price">
+              <span class="discount" data-sf-if="compare">{{item.compare}}</span>
+              <span class="reguler">{{item.price}}</span>
+            </div>
+            <a href="#" data-sf-href="item.href" class="btn btn-block btn-primary">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

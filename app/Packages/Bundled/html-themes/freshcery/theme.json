@@ -1,0 +1,39 @@
+{
+  "id": "storefolks/freshcery",
+  "name": "Freshcery",
+  "version": "1.0.1",
+  "category": "food",
+  "description": "A fresh, photo-led grocery theme with big category tiles and bold product cards. Built from an open-source HTML template.",
+  "tokens": {
+    "brand": "#5aa832",
+    "brandContrast": "#ffffff",
+    "surface": "#ffffff",
+    "subtle": "#f8f8f8",
+    "ink": "#333333",
+    "muted": "#6d6d6d",
+    "dark": "#2b3a24",
+    "darkInk": "#f4f8f0",
+    "radius": "sm",
+    "headingFont": "poppins",
+    "bodyFont": "inter",
+    "headingCase": "uppercase",
+    "headingWeight": "bold"
+  },
+  "layout": { "announcement": "static", "announcementBg": "dark", "header": "classic", "footer": "columns" },
+  "page_layouts": { "product_main": "gallery_left", "product_listing": "grid", "cart_view": "page", "checkout_form": "split", "order_status": "receipt", "customer_auth": "split", "account_area": "tabs" },
+  "css": [
+    "assets/packages/bootstrap/bootstrap.css",
+    "assets/packages/o2system-ui/o2system-ui.css",
+    "assets/fonts/font-awesome/font-awesome.css",
+    "assets/fonts/sb-bistro/sb-bistro.css",
+    "assets/css/theme.css",
+    "assets/css/brand.css"
+  ],
+  "home": [
+    { "block": "hero" },
+    { "block": "steps" },
+    { "block": "why" },
+    { "block": "products", "props": { "heading": "Most wanted", "limit": 8 } },
+    { "block": "categories" }
+  ]
+}

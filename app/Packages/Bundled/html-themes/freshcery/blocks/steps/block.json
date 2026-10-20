@@ -1,0 +1,22 @@
+{
+  "name": "Freshcery three steps",
+  "description": "Three short cards with an icon: how ordering works.",
+  "category": "trust",
+  "fields": {
+    "title1": { "type": "text", "label": "First step" },
+    "text1": { "type": "textarea", "label": "First step text" },
+    "title2": { "type": "text", "label": "Second step" },
+    "text2": { "type": "textarea", "label": "Second step text" },
+    "title3": { "type": "text", "label": "Third step" },
+    "text3": { "type": "textarea", "label": "Third step text" }
+  },
+  "defaults": {
+    "title1": "Buy",
+    "text1": "Click to buy the products you want and place your order when you are done.",
+    "title2": "Harvest",
+    "text2": "Our team checks every item against our quality standard before it leaves.",
+    "title3": "Delivery",
+    "text3": "Your order is packed fresh and delivered to your door."
+  },
+  "variants": { "default": { "label": "Three cards in a row" } }
+}

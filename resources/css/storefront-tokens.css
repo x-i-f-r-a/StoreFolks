@@ -1,0 +1,233 @@
+/*
+ * Storefront design system, shared by the storefront and the editor canvas.
+ *
+ * Sections only use these tokens and component classes. A theme's character
+ * (card style, button shape, spacing, width, type) comes from the --sf-*
+ * variables and data attributes set by ThemeProvider, so no block ever
+ * hard-codes how one theme looks.
+ */
+@theme inline {
+    --color-sf-brand: var(--sf-brand);
+    --color-sf-brand-contrast: var(--sf-brand-contrast);
+    --color-sf-brand-text: var(--sf-brand-text);
+    --color-sf-surface: var(--sf-surface);
+    --color-sf-subtle: var(--sf-subtle);
+    --color-sf-ink: var(--sf-ink);
+    --color-sf-muted: var(--sf-muted);
+    --color-sf-dark: var(--sf-dark);
+    --color-sf-dark-ink: var(--sf-dark-ink);
+
+    --radius-sf: var(--sf-radius);
+    --radius-sf-lg: calc(var(--sf-radius) * 1.75);
+
+    --font-sf-heading: var(--sf-font-heading);
+    --font-sf-body: var(--sf-font-body);
+
+    --animate-sf-fade: sf-fade 0.3s ease-out;
+    --animate-sf-marquee: sf-marquee 28s linear infinite;
+    --animate-sf-drawer: sf-drawer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @keyframes sf-fade {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes sf-marquee {
+        to { transform: translateX(-50%); }
+    }
+    @keyframes sf-drawer {
+        from { transform: translateX(100%); }
+        to { transform: none; }
+    }
+}
+
+@layer components {
+    .sf-container {
+        width: 100%;
+        max-width: var(--sf-container, 72rem);
+        margin-inline: auto;
+        padding-inline: 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .sf-container {
+            padding-inline: 1.5rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .sf-container {
+            padding-inline: 2rem;
+        }
+    }
+
+    .sf-space-compact { padding-block: var(--sf-space-compact, 2rem); }
+    .sf-space-normal { padding-block: var(--sf-space-normal, 3.5rem); }
+    .sf-space-roomy { padding-block: var(--sf-space-roomy, 5rem); }
+
+    .sf-heading {
+        font-family: var(--sf-font-heading);
+        font-weight: var(--sf-heading-weight, 700);
+        text-transform: var(--sf-heading-transform, none);
+        letter-spacing: var(--sf-heading-tracking, -0.01em);
+        line-height: 1.12;
+        text-wrap: balance;
+    }
+
+    /* ---- Buttons: shape follows the theme's button style ---- */
+    .sf-btn {
+        display: inline-flex;
+        min-height: 3.125rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 2px solid transparent;
+        border-radius: var(--sf-radius);
+        padding-inline: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+        cursor: pointer;
+        text-align: center;
+    }
+    .sf-btn:focus-visible { outline: 2px solid var(--sf-brand); outline-offset: 2px; }
+    .sf-btn:active { transform: translateY(1px); }
+    .sf-btn:hover { transform: translateY(-1px); }
+    .sf-btn:active:hover { transform: translateY(0); }
+
+    .sf-btn-primary { background: var(--sf-brand); color: var(--sf-brand-contrast); border-color: var(--sf-brand); }
+    .sf-btn-primary { box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 1px 2px rgb(0 0 0 / 0.12); }
+    .sf-btn-primary:hover { box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--sf-brand) 70%, transparent); filter: brightness(1.07); }
+    .sf-btn-secondary { background: transparent; color: currentColor; border-color: color-mix(in srgb, currentColor 35%, transparent); }
+    .sf-btn-secondary:hover { border-color: currentColor; }
+    .sf-btn-inverse { background: #fff; color: #111; border-color: #fff; }
+    .sf-btn-inverse:hover { background: #f2f2f2; }
+
+    /* A theme's outline or underline style is for links in banners; buttons that do something (add to cart, pay, subscribe) stay solid. */
+    [data-button='outline'] .sf-btn-primary:not(.sf-btn-solid) { background: transparent; color: var(--sf-brand-text); }
+    [data-button='outline'] .sf-btn-primary:not(.sf-btn-solid):hover { background: var(--sf-brand); color: var(--sf-brand-contrast); box-shadow: none; filter: none; }
+    [data-button='pill'] .sf-btn { border-radius: 9999px; }
+    [data-button='underline'] .sf-btn-primary:not(.sf-btn-solid) {
+        background: transparent; color: currentColor; border-color: transparent; border-radius: 0;
+        padding-inline: 0; min-height: 2.5rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+        text-decoration-color: var(--sf-brand);
+    }
+    [data-button='underline'] .sf-btn-primary:not(.sf-btn-solid):hover { box-shadow: none; filter: none; text-decoration-color: currentColor; }
+    /* The quieter of two actions (Add to cart beside Buy it now) is an outlined button in the ink colour. */
+    [data-bg='dark'] .sf-btn-primary.sf-btn-solid { background: var(--sf-btn-dark-bg); border-color: var(--sf-btn-dark-bg); color: var(--sf-btn-dark-fg); }
+    .sf-btn-secondary.sf-btn-solid { background: var(--sf-surface); color: var(--sf-ink); border-color: var(--sf-ink); }
+    .sf-btn-secondary.sf-btn-solid:hover { background: var(--sf-ink); color: var(--sf-surface); }
+
+    /* ---- Product card: structure is fixed, the theme picks the look ---- */
+    .sf-card { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+    .sf-card-media { position: relative; display: block; overflow: hidden; isolation: isolate; background: var(--sf-subtle); border-radius: var(--sf-radius); aspect-ratio: var(--sf-card-ratio, 4 / 5); }
+    .sf-card-link { position: absolute; inset: 0; display: block; }
+    .sf-card-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05); }
+    .sf-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s; }
+    .sf-card:hover .sf-card-media img:first-child { transform: scale(1.04); }
+    .sf-card-media img.sf-card-alt { position: absolute; inset: 0; opacity: 0; }
+    .sf-card:hover .sf-card-media img.sf-card-alt { opacity: 1; transform: scale(1.02); }
+    .sf-card-body { padding-top: 0.875rem; display: flex; flex-direction: column; gap: 0.125rem; }
+    .sf-card-tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sf-muted); }
+    .sf-card-title { font-size: 0.9375rem; line-height: 1.35; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sf-card-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s; }
+    .sf-card:hover .sf-card-title a { background-size: 100% 1px; }
+    .sf-card-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.5rem; margin-top: 0.25rem; font-size: 0.9375rem; }
+    .sf-card-now { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sf-card-was { font-size: 0.8125rem; color: var(--sf-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+
+    [data-card='bordered'] .sf-card { border: 1px solid color-mix(in srgb, var(--sf-ink) 12%, transparent); border-radius: var(--sf-radius); overflow: hidden; background: var(--sf-surface); }
+    [data-card='bordered'] .sf-card-media { border-radius: 0; }
+    [data-card='bordered'] .sf-card-body { padding: 0.75rem 0.875rem 0.875rem; }
+    [data-card='elevated'] .sf-card { border-radius: var(--sf-radius); overflow: hidden; background: var(--sf-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -12px rgb(0 0 0 / 0.18); transition: box-shadow 0.25s, transform 0.25s; }
+    [data-card='elevated'] .sf-card:hover { box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 18px 36px -14px rgb(0 0 0 / 0.28); transform: translateY(-2px); }
+    [data-card='elevated'] .sf-card-media { border-radius: 0; }
+    [data-card='elevated'] .sf-card-body { padding: 0.75rem 0.875rem 0.875rem; }
+    [data-card='overlay'] .sf-card-media { border-radius: var(--sf-radius); }
+    [data-card='overlay'] .sf-card-body {
+        position: absolute; inset-inline: 0; bottom: 0; padding: 3.5rem 0.875rem 0.875rem; color: #fff; pointer-events: none;
+        background: linear-gradient(to top, rgb(0 0 0 / 0.84), rgb(0 0 0 / 0.45) 55%, transparent);
+        border-bottom-left-radius: var(--sf-radius); border-bottom-right-radius: var(--sf-radius);
+    }
+    [data-card='overlay'] .sf-card-body * { color: inherit !important; }
+    [data-card='overlay'] .sf-card-body a, [data-card='overlay'] .sf-card-body button { pointer-events: auto; }
+
+    /* Product card settings from the theme (alignment, label, badges, quick add, hover) */
+    [data-card-align='center'] .sf-card-body { align-items: center; text-align: center; }
+    [data-card-align='center'] .sf-card-price { justify-content: center; }
+    [data-card-label='hide'] .sf-card-tag { display: none; }
+    [data-card-badges='hide'] .sf-card-badges { display: none; }
+    [data-quick-add='hide'] .sf-quick-add { display: none; }
+    [data-card-hover='zoom'] .sf-card-media img.sf-card-alt { display: none; }
+    [data-card-hover='none'] .sf-card-media img.sf-card-alt { display: none; }
+    [data-card-hover='none'] .sf-card:hover .sf-card-media img:first-child { transform: none; }
+
+    /* Quick add sits inside the picture: a frosted bar on desktop hover, a round button on touch screens */
+    .sf-quick-add {
+        position: absolute; inset-inline: 0.625rem; bottom: 0.625rem; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+        min-height: 2.75rem; padding-inline: 1rem; border-radius: min(var(--sf-radius), 0.75rem); cursor: pointer;
+        font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--sf-ink);
+        background: color-mix(in srgb, var(--sf-surface) 88%, transparent); backdrop-filter: blur(10px) saturate(1.4);
+        box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.35); opacity: 0; transform: translateY(10px);
+        transition: opacity 0.25s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s;
+    }
+    .sf-quick-add:hover { background: var(--sf-brand); color: var(--sf-brand-contrast); }
+    .sf-card:hover .sf-quick-add, .sf-card:focus-within .sf-quick-add { opacity: 1; transform: none; }
+    @media (hover: none) {
+        .sf-quick-add { inset-inline: auto 0.5rem; bottom: 0.5rem; width: 2.75rem; padding: 0; opacity: 1; transform: none; border-radius: 9999px; }
+        .sf-quick-add-label { display: none; }
+    }
+
+    /* Outlined display text: the stroke follows the section it sits on */
+    .sf-outline-text { color: transparent; -webkit-text-stroke: 1.5px var(--sf-outline, var(--sf-ink)); }
+    [data-bg='dark'] .sf-outline-text { --sf-outline: var(--sf-dark-ink); }
+    /* Brand-coloured text on a dark section uses the shade made for dark backgrounds. */
+    [data-bg='dark'] { --sf-brand-text: var(--sf-brand-on-dark, var(--sf-brand)); }
+    [data-bg='brand'] .sf-outline-text { --sf-outline: var(--sf-brand-contrast); }
+
+    .sf-chip {
+        display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 9999px; padding: 0.125rem 0.625rem;
+        font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.5;
+    }
+
+    /*
+     * Sections below the first fade in as they scroll into view, the quiet motion of premium stores. Opacity only: a
+     * transform would break the fixed and sticky bars inside sections. Browsers without scroll timelines just show them.
+     */
+    @supports (animation-timeline: view()) {
+        @media screen and (prefers-reduced-motion: no-preference) {
+            #main > [data-section]:not(:first-child) {
+                animation: sf-reveal linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 35%;
+            }
+        }
+    }
+
+    @keyframes sf-reveal {
+        from { opacity: 0.001; }
+        to { opacity: 1; }
+    }
+
+    /* Smooth, snap-aligned horizontal scrollers (their hidden scrollbar is set outside the layer, at the end of this file) */
+    .sf-scroller { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sf-scroller { scroll-behavior: auto; }
+        .sf-card-media img, .sf-btn, .sf-quick-add { transition: none; }
+        /* Marquees, fades and drawers stop moving; the content is all still there. */
+        [class*='animate-sf-'] { animation: none !important; }
+    }
+}
+
+/*
+ * Carousels and chip rows scroll by swipe and arrows, without a scrollbar. Outside @layer on purpose: the global thin
+ * scrollbar rule (scrollbars.css) is unlayered, and unlayered CSS always beats layered CSS whatever its specificity.
+ */
+.sf-scroller {
+    scrollbar-width: none;
+}
+
+.sf-scroller::-webkit-scrollbar {
+    display: none;
+}

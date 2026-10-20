@@ -1,0 +1,19 @@
+{
+  "id": "wishlist",
+  "name": "Wishlist",
+  "version": "1.0.0",
+  "description": "A heart on every product card and product page lets shoppers save things for later. Guests can save too, and their list follows them when they log in. You see which products are saved most.",
+  "category": "Marketing",
+  "default": "off",
+  "entry": "App\\Apps\\Wishlist\\WishlistApp",
+  "events": [],
+  "permissions": [
+    "Keep each shopper's saved products (by account, or by browser for guests)",
+    "Add a heart to product cards and product pages, and a Wishlist page",
+    "Show you which products shoppers save most"
+  ],
+  "settings": [
+    { "key": "header_icon", "label": "Show a heart icon with the count in the header", "type": "toggle", "default": true }
+  ],
+  "admin": { "nav": [{ "group": "Marketing", "title": "Wishlist", "href": "/wishlist-report" }] }
+}
